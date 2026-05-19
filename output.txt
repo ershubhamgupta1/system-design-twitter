@@ -1,0 +1,192 @@
+
+STARTING TEST SCRIPT
+
+
+========== FOLLOW SETUP ==========
+
+user1 followed elon
+user1 followed mrbeast
+user1 followed taylor
+
+FOLLOW SETUP COMPLETED
+
+
+========== NORMAL TWEETS ==========
+
+Created user2 tweet 1
+Created user2 tweet 2
+Created user2 tweet 3
+Created user2 tweet 4
+Created user2 tweet 5
+Created user3 tweet 1
+Created user3 tweet 2
+Created user3 tweet 3
+Created user3 tweet 4
+Created user3 tweet 5
+
+NORMAL TWEETS COMPLETED
+
+
+========== CELEBRITY TWEETS ==========
+
+Created elon tweet 1
+Created elon tweet 2
+Created elon tweet 3
+Created elon tweet 4
+Created elon tweet 5
+Created elon tweet 6
+Created elon tweet 7
+Created elon tweet 8
+Created elon tweet 9
+Created elon tweet 10
+Created mrbeast tweet 1
+Created mrbeast tweet 2
+Created mrbeast tweet 3
+Created mrbeast tweet 4
+Created mrbeast tweet 5
+Created mrbeast tweet 6
+Created mrbeast tweet 7
+Created mrbeast tweet 8
+Created mrbeast tweet 9
+Created mrbeast tweet 10
+Created taylor tweet 1
+Created taylor tweet 2
+Created taylor tweet 3
+Created taylor tweet 4
+Created taylor tweet 5
+Created taylor tweet 6
+Created taylor tweet 7
+Created taylor tweet 8
+Created taylor tweet 9
+Created taylor tweet 10
+
+CELEBRITY TWEETS COMPLETED
+
+
+========== FETCH FEED ==========
+
+{
+  "normalUserFeeds": [
+    {
+      "value": "f887a8a4-6081-4312-a6d4-86077b461ef6",
+      "score": 1778807328151
+    },
+    {
+      "value": "19bcd742-4de4-436b-bb87-5e4daa735e7b",
+      "score": 1778807328147
+    },
+    {
+      "value": "7cc9fe89-d7ee-4d70-9589-48721c26c4b4",
+      "score": 1778807328144
+    },
+    {
+      "value": "37b39196-3883-43fc-8223-d4b5f297d0c8",
+      "score": 1778807328141
+    },
+    {
+      "value": "c85eb6aa-b28a-4c65-a00c-8b77cb4c59a6",
+      "score": 1778807328139
+    },
+    {
+      "value": "3ac51d91-4bb4-488d-8482-8bc0be3fa424",
+      "score": 1778807328136
+    },
+    {
+      "value": "724d2778-1206-4e3a-91ef-e6040d9d646c",
+      "score": 1778807328130
+    },
+    {
+      "value": "6183c97e-831c-49d3-9754-e67bf6e5b411",
+      "score": 1778807328125
+    },
+    {
+      "value": "8e284955-d098-4eab-b2ec-2dc368fbd8c6",
+      "score": 1778807328121
+    },
+    {
+      "value": "25c704df-0c1e-48df-ba85-297052fe94bc",
+      "score": 1778807328118
+    }
+  ],
+  "celebsTweetsArr": [
+    {
+      "value": "a800c5ab-01be-416d-b8ff-421fba93498e",
+      "score": 1778807328178
+    },
+    {
+      "value": "db4e2f3e-b157-4fc7-97e0-fb3bbdae1772",
+      "score": 1778807328175
+    },
+    {
+      "value": "d1b80a1d-a0bf-44f0-a5e9-81257ca29a7b",
+      "score": 1778807328199
+    },
+    {
+      "value": "c0422693-991b-4c79-9b4d-6897eac46526",
+      "score": 1778807328196
+    },
+    {
+      "value": "a0122e38-1edd-4fda-bfa4-21e88b2bf12a",
+      "score": 1778807328227
+    },
+    {
+      "value": "ee717786-61b8-4be6-a4d0-a85d93ff6d66",
+      "score": 1778807328223
+    }
+  ]
+}
+
+FEED FETCH COMPLETED
+
+
+ALL TESTS COMPLETED
+
+
+==================================================
+REDIS VALIDATION COMMANDS
+==================================================
+
+1. CHECK WHO USER1 FOLLOWS
+
+SMEMBERS following:user1
+
+
+2. CHECK USER1 FOLLOWED CELEBRITIES
+
+SMEMBERS following:celebs:user1
+
+
+3. CHECK FOLLOWERS OF USER2
+
+SMEMBERS followers:user2
+
+
+4. CHECK USER1 FEED
+
+ZREVRANGE feed:user1 0 20 WITHSCORES
+
+
+5. CHECK ELON CELEBRITY TWEETS
+
+ZREVRANGE tweets:celebselon 0 20 WITHSCORES
+
+
+6. CHECK MRBEAST CELEBRITY TWEETS
+
+ZREVRANGE tweets:celebsmrbeast 0 20 WITHSCORES
+
+
+7. CHECK ALL REDIS KEYS
+
+KEYS *
+
+
+8. CHECK ACTUAL TWEET OBJECT
+
+HGETALL tweets:<tweetId>
+
+Example:
+
+HGETALL tweets:1234-abcd
+==================================================
+
